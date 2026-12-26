@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-MLGhIkRvoN12jcm6p0ADFgxIwTtcP6yahjgUb8/y8rI='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>落笔 AI · 数学教师体验版</title>
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+body{--green:#216351;--ink:#37352f;--muted:#726f68;--line:#e9e7e4;--paper:#f7f6f3;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);margin:0;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #deddd8;border-radius:4px;padding:8px 14px;background:white;max-width:100%;accent-color:var(--green)}
+button,summary{cursor:pointer}button:hover{background:#efedea}button:disabled{opacity:.55;cursor:not-allowed}button.primary{background:var(--green);border-color:var(--green);color:white;padding:10px 21px;font-weight:600}button.primary:hover{background:#144c40}
+:focus-visible{outline:2px solid #397aa8;outline-offset:3px}
+label,small{display:block}label{font-size:14px;font-weight:600;margin:16px 0}small,.fine,header{color:var(--muted);font-size:13px;font-weight:400}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:10px;font-weight:400;font-size:16px;margin-top:6px}
+textarea{resize:vertical}p{margin:10px 0 16px;white-space:pre-line}h1,h2,h3,h4{line-height:1.4;margin:0 0 10px}h1{font-size:34px;letter-spacing:-1px}h2{font-size:20px}h3{font-size:22px}h4{font-size:16px;margin-top:18px}
+aside{background:var(--paper);width:232px;border-right:1px solid var(--line);height:100vh;position:fixed;display:flex;flex-direction:column;padding:26px 16px;overflow:auto}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:20px;margin-left:9px}.brand span{display:grid;place-items:center;background:var(--green);border-radius:5px;color:white;font:23px Georgia;width:33px;height:33px}.brand small{padding:1px 6px;border:1px solid #d9d8d2;border-radius:4px;font-size:12px}
+nav{margin-top:40px}nav button,.bottom button{display:flex;align-items:center;gap:12px;border:none;width:100%;background:transparent;text-align:left;padding:10px 12px;margin-bottom:3px}
+nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+[aria-current=page],[aria-pressed=true]{background:#e1ebe5;color:var(--green);font-weight:600}
+.bottom{margin-top:auto;padding:20px 9px 0;border-top:1px solid #deddd8}.bottom button{font-size:13px;color:var(--muted);padding:10px 0}
+main{margin-left:232px}header{padding:18px 32px;border-bottom:1px solid var(--line)}header small{float:right;color:var(--green)}
+article{width:min(708px,90%);margin:48px auto 70px}
+.eyebrow{font-size:14px;color:var(--green);font-weight:600;margin-bottom:12px}
+.lead{color:var(--muted);font-size:16px;margin-bottom:28px}
+.focus{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:10px;background:#eef4ef;border:1px solid #dce8df;padding:29px 18px 29px 30px;border-radius:6px}
+.tag{color:var(--green);font-weight:600;margin-bottom:13px}.focus h2{font-size:24px}.focus p{color:#50655a;font-size:15px;margin-bottom:20px}.paper{display:block;width:100%}
+.sectionTitle{margin:36px 0 15px;display:flex;align-items:center;justify-content:space-between;font-size:18px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:18px 0}
+.summary div{padding-left:22px;border-left:1px solid var(--line)}.summary div:first-child{padding-left:0;border:0}.summary b{font-size:26px;font-variant-numeric:tabular-nums}.summary div:nth-child(3),.warning{color:#a34529}
+.actions,.demoBar,.demoTabs{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.fine{margin-top:24px}.sheet,#track:not(:empty),.trialPaper,.demoOptions{background:var(--paper);padding:20px;border-radius:4px;margin:20px 0}
+.sheet p{font-size:18px}.sheet h2{margin-top:12px}.filters{display:grid;grid-template-columns:1fr 2fr;gap:14px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:600}summary small{float:right;margin-left:8px}details button{margin:5px}details p{font-size:15px}#found{color:var(--green)}
+dialog{padding:0;border:0;width:min(705px,96%);max-height:92dvh;border-radius:6px;color:var(--ink);overscroll-behavior:contain}dialog::backdrop{background:rgba(30,41,36,.38)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:white;border-bottom:1px solid var(--line);padding:15px 25px;z-index:2}
+.top h2{font-size:16px;margin:0}.top button{font-size:13px;padding:5px 10px;flex:none}
+#demoAssistBody{padding:6px 26px 26px}#demoAssistBody small{margin:10px 0}
+.demoBar{justify-content:space-between;color:var(--green);font-size:14px}.demoBar button{border:0;color:var(--muted);padding:4px}
+.tourCounts{margin:18px 0;border-top:1px solid var(--line)}.tourCounts>div{display:flex;gap:16px;border-bottom:1px solid var(--line);padding:10px 0 0;font-weight:600}.tourCounts span{min-width:4em;color:var(--green)}
+.trialPaper>div{display:grid;grid-template-columns:6em 1fr;border-top:1px solid var(--line);padding:9px 0}.trialPaper>div:last-child{color:var(--green)}
+.trial button+button{margin-left:8px}.trial>button{margin-block:6px}.trial progress{width:100%;height:6px;accent-color:var(--green)}.demoTabs button{font-size:14px;padding:6px 10px}dialog section{border-top:1px solid var(--line);padding:14px 0}dialog [role=status]{color:var(--green)}
+@media(max-width:760px){
+aside{position:static;width:100%;height:auto;padding:13px 5% 9px;border-right:0;border-bottom:1px solid var(--line)}
+.brand{margin:0;font-size:18px}.brand span{width:29px;height:29px;font-size:20px}nav{margin-top:12px;display:flex;justify-content:space-between;gap:2px}nav button{display:block;font-size:14px;padding:6px 4px;text-align:center;width:auto;flex:auto}nav svg,.bottom :is(span,small),header{display:none}
+.bottom{position:absolute;right:5%;top:9px;border:0;padding:0}
+main{margin:0}article{margin-top:25px}h1{font-size:27px}.lead{font-size:15px;margin-bottom:18px}
+.focus{display:flex;flex-direction:column-reverse;align-items:stretch;padding:15px 18px 21px;gap:8px}.paper{height:145px}.tag{margin-bottom:6px}.focus h2{font-size:21px}.focus p{margin:7px 0 14px}.focus button{width:100%}
+.sectionTitle{margin-top:24px}.summary div{padding-left:9px}.summary b{font-size:21px}.summary small{font-size:12px}
+#demoAssistBody{padding:5px 16px 20px}.top{padding:12px 15px}.top h2{font-size:15px}.trial h3{font-size:20px}.trial button+button{margin-left:0}.trial>button{width:100%}summary small{float:none;margin-left:1.4em}summary{font-size:15px}
+}
+#panel button,#practice button{margin:4px 6px 5px 0}
+#panel label{margin:6px 0;padding:6px 0;font-weight:400}
+#panel input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+#practice .sheet{margin-bottom:14px}
+@media(max-width:760px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}aside{padding:9px 4%}nav button{min-height:36px}}
+</style></head>
+<body>
+<aside><div class="brand"><span>∑</span> 落笔 AI <small>体验版</small></div>
+<nav aria-label="教师工作区">
+<button data-page="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>工作台</button>
+<button data-page="assign"><svg viewBox="0 0 24 24"><path d="M12 4H4v16h16v-8M9 15l1-4 9-9 3 3-9 9z"/></svg>作业管理</button>
+<button data-page="profile"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M16 4a4 4 0 010 8M18 15q4 1 4 6"/></svg>班级管理</button>
+<button data-page="analysis"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 17v-5M12 17V7M17 17V4"/></svg>学情分析</button>
+<button data-page="practice"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>错题与练习</button>
+<button data-page="library"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>教学资源</button>
+</nav>
+<div class="bottom"><span>七年级一班</span><small>40 人 · 合成示例班</small><button id="reset">↺　重置体验</button></div></aside>
+<main><header>教师工作区　 /　 <span id="crumb">工作台</span><small>合成班级 · 互动体验</small></header>
+<article id="home">
+<div class="eyebrow">七年级一班　 /　 数学</div>
+<h1 tabindex="-1">今天，先看哪几题？</h1>
+<p class="lead">40 人已提交随堂练习。先处理需要你判断的作答，再跟进学生订正。</p>
+<div class="focus">
+<div><small class="tag">推荐体验　·　约 2 分钟</small>
+<h2>从一次漏乘，到独立做对</h2>
+<p>核对 AI 评语，看看这道错题怎样进入个人档案，再换一道题检验订正效果。</p>
+<button class="primary" id="classTour">开始体验　→</button>
+</div>
+<svg class="paper" viewBox="0 0 270 206" role="img" aria-label="合成作答，展开 7(3+y) 时漏乘了 y 的系数 7">
+<defs><pattern id="squares" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" fill="none" stroke="#dfe8e3" stroke-width="1.2"/></pattern></defs>
+<g transform="rotate(-5 134 103)">
+<rect x="13" y="16" width="241" height="177" rx="4" fill="#fffefa" stroke="#d3ddd5"/><rect x="14" y="17" width="239" height="175" fill="url(#squares)"/>
+<path d="M35 18V192" stroke="#efd1bf"/>
+<text x="47" y="48" font-size="12" fill="#6c807a">示例 20　·　第 1 题</text>
+<g fill="#233e4f" font-size="31" font-family="Georgia,serif" font-style="italic"><text x="48" y="87">7 ( 3 + y )</text><text x="46" y="128">= 21 + y</text></g>
+<g fill="none" stroke="#bd5538" stroke-width="2.2" stroke-linecap="round"><path d="M149 104C121 91 109 136 138 139S164 96 139 104M160 125Q195 131 197 151M191 147l7 7 5-9"/></g>
+<text x="141" y="174" font-size="14" font-weight="600" fill="#b84b30">漏乘了 7</text>
+</g></svg>
+</div>
+<h2 class="sectionTitle">本次作业 <small>代数与有理数 · 每人 8 题</small></h2>
+<div class="summary" id="stats"></div>
+<div class="actions"><button id="tryAssistDemo">查看全班作答　→</button><button data-go="analysis">班级讲评与再布置</button><button id="homeTry">快速试批 3 道题</button></div>
+<p class="fine">本体验使用合成作业和历史 AI 建议。所有操作仅在本页模拟，不联网、不计费，也不会通知学生。</p>
+<button hidden id="deskTour"></button>
+</article>
+<article id="analysis" hidden><div class="eyebrow">七年级一班　/　代数与有理数</div><h1 tabindex="-1">班级讲评</h1>
+<p class="lead">按题看合成作答，核对后再布置。待核对人数包含无法辨认的作答。</p><div id="panel"></div></article>
+<article id="practice" hidden><h1 tabindex="-1">错题与练习</h1><p class="lead">从本次作业选择讲评题，或为一位学生安排练习。</p><div id="practiceList"></div></article>
+<article id="assign" hidden>
+<div class="eyebrow">七年级一班　 /　 40 人</div>
+<h1 tabindex="-1">布置作业</h1>
+<div class="actions"><button data-go="analysis">讲评已交作业</button><button data-go="practice">查看练习进度</button></div><div id="composer"><p class="lead">选择示例题单，或直接写下作业要求。</p>
+<div class="actions" id="source"><button aria-pressed="true">拍照识题示例</button><button aria-pressed="false">文字布置</button></div>
+<div id="sample"><div class="sheet"><small>合成题单　 /　 第 1 页</small><h2>代数随堂练习</h2><p>1．展开　7(3 + y)</p><p>2．解方程　11 + 3y = 17</p><p>3．化简　−6a − 2a</p></div>
+<p class="fine">离线版使用预置转写结果，无需上传个人资料。</p></div>
+<label id="words" hidden>作业要求<textarea rows="4" maxlength="500">完成课本第 7 页练习题，写出解题过程。</textarea></label>
+<button class="primary" id="prepare">查看转写结果　→</button></div>
+<div id="confirmWork" hidden><p class="lead">核对学生将看到的文字。可以直接修改。</p>
+<label>作业内容<textarea id="workText" rows="6" maxlength="800"></textarea></label>
+<div class="actions"><button id="revise">← 返回修改</button><button class="primary" id="post">模拟布置　→</button></div></div>
+<div id="sent" hidden><h2>已模拟布置给七年级一班</h2><div class="sheet"><small>学生视角 · 作业要求</small><p id="assigned"></p></div><p>没有发送真实通知。可回到工作台，用已提交的示例班作业试批。</p>
+<div class="actions"><button id="again">再布置一份</button><button data-go="home">回到工作台 →</button></div></div>
+</article>
+<article id="profile" hidden><h1 tabindex="-1">学生档案</h1><p class="lead">查看本次随堂练习，按题对照学生作答与参考答案。</p>
+<label>七年级一班<select id="student"></select></label><div id="track"></div><div id="answers"></div></article>
+<article id="library" hidden><h1 tabindex="-1">数学知识库</h1><p class="lead">按册浏览 50 张原创教学卡，查看例题、常见误区和变式。</p>
+<div class="filters"><label>册次<select id="volume"><option value="">全部六册</option></select></label><label>知识点<input id="query" type="search" placeholder="例如，去括号"></label></div>
+<small>参考华东师大版目录，九下为预备目录。教学卡均待核验，非教材原文。</small>
+<p id="found" role="status"></p><div id="cards"></div></article>
+</main>
+<dialog id="assistDemo" aria-labelledby="demoAssistTitle"><div class="top"><h2 id="demoAssistTitle">试批作业</h2><button id="exitAssistDemo">退出体验</button></div><div id="demoAssistBody"></div></dialog>
+<noscript>请使用浏览器打开并启用 JavaScript。</noscript>
+<script>const papers=[{"code":"示例 01","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 01","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 01","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 01","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 01","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 01","number":6,"question":"解方程 3(x−2)=6","answer":"3x−2=6","reference":"x=4","kind":"local","reason":"可能只乘了字母项，括号内的常数也要乘以 3。"},{"code":"示例 01","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 01","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 02","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 02","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 02","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 02","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 02","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 02","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 02","number":7,"question":"计算 8−(−5)","answer":"3","reference":"13","kind":"local","reason":"可能把减去负数当成减去正数。"},{"code":"示例 02","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 03","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 03","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 03","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 03","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 03","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 03","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 03","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 03","number":8,"question":"化简 9m−m","answer":"10m","reference":"8m","kind":"local","reason":"可能忽略了第二项系数前的减号。"},{"code":"示例 04","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 04","number":2,"question":"解方程 11+3y=17","answer":"3y=17+11","reference":"y=2","kind":"optional","reason":"本机发现不等价步骤，具体错因待核对。","replay":{"state":"suggestion","cause":"移项时11未变号，应由11+3y=17得3y=17-11；核对移项法则，两边同时减11。","quote":"3y=17+11","card_id":null,"model":"deepseek-flash","tokens":243,"version":"step-assist-1"}},{"code":"示例 04","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 04","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 04","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 04","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 04","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 04","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 05","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 05","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 05","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 05","number":4,"question":"计算 3/8+2/5","answer":"0","reference":"31/40","kind":"manual","reason":"满分与验算冲突"},{"code":"示例 05","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 05","number":6,"question":"解方程 3(x−2)=6","answer":"3x−2=6","reference":"x=4","kind":"local","reason":"可能只乘了字母项，括号内的常数也要乘以 3。"},{"code":"示例 05","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 05","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 06","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 06","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 06","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 06","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 06","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 06","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 06","number":7,"question":"计算 8−(−5)","answer":"3","reference":"13","kind":"local","reason":"可能把减去负数当成减去正数。"},{"code":"示例 06","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 07","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 07","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 07","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 07","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 07","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 07","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 07","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 07","number":8,"question":"化简 9m−m","answer":"10m","reference":"8m","kind":"local","reason":"可能忽略了第二项系数前的减号。"},{"code":"示例 08","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 08","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 08","number":3,"question":"化简 −6a−2a","answer":"−4a","reference":"−8a","kind":"optional","reason":"本机发现不等价步骤，具体错因待核对。","replay":{"state":"suggestion","cause":"题目为 −6a−2a，合并同类项应为 (−6−2)a=−8a；该行写成 −4a，可能是把减号误作加号（−6+2=−4），或丢掉负号只算 6−2。建议核对两项符号后合并系数。","quote":"−4a","card_id":null,"model":"deepseek-flash","tokens":261,"version":"step-assist-1"}},{"code":"示例 08","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 08","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 08","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 08","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 08","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 09","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 09","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 09","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 09","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 09","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 09","number":6,"question":"解方程 3(x−2)=6","answer":"3x−2=6","reference":"x=4","kind":"local","reason":"可能只乘了字母项，括号内的常数也要乘以 3。"},{"code":"示例 09","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 09","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 10","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 10","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 10","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 10","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 10","number":5,"question":"计算 8−(−1.5)","answer":"[无法辨认]","reference":"9.5","kind":"manual","reason":"作答不清或缺失，请核对原图。"},{"code":"示例 10","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 10","number":7,"question":"计算 8−(−5)","answer":"3","reference":"13","kind":"local","reason":"可能把减去负数当成减去正数。"},{"code":"示例 10","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 11","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 11","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 11","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 11","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 11","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 11","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 11","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 11","number":8,"question":"化简 9m−m","answer":"10m","reference":"8m","kind":"local","reason":"可能忽略了第二项系数前的减号。"},{"code":"示例 12","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 12","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 12","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 12","number":4,"question":"计算 3/8+2/5","answer":"\\frac{3+2}{8+5}","reference":"31/40","kind":"optional","reason":"本机发现不等价步骤，具体错因待核对。","replay":{"state":"suggestion","cause":"异分母分数相加需先通分，不能把分子、分母分别相加；应化为 15/40+16/40=31/40。建议核对异分母分数加法的运算法则。","quote":"\\frac{3+2}{8+5}","card_id":null,"model":"deepseek-flash","tokens":262,"version":"step-assist-1"}},{"code":"示例 12","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 12","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 12","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 12","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 13","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 13","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 13","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 13","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 13","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 13","number":6,"question":"解方程 3(x−2)=6","answer":"3x−2=6","reference":"x=4","kind":"local","reason":"可能只乘了字母项，括号内的常数也要乘以 3。"},{"code":"示例 13","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 13","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 14","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 14","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 14","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 14","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 14","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 14","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 14","number":7,"question":"计算 8−(−5)","answer":"3","reference":"13","kind":"local","reason":"可能把减去负数当成减去正数。"},{"code":"示例 14","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 15","number":1,"question":"展开 7(3+y)","answer":"0","reference":"21+7y","kind":"manual","reason":"满分与验算冲突"},{"code":"示例 15","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 15","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 15","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 15","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 15","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 15","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 15","number":8,"question":"化简 9m−m","answer":"10m","reference":"8m","kind":"local","reason":"可能忽略了第二项系数前的减号。"},{"code":"示例 16","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 16","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 16","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 16","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 16","number":5,"question":"计算 8−(−1.5)","answer":"8−1.5","reference":"9.5","kind":"optional","reason":"本机发现不等价步骤，具体错因待核对。","replay":{"state":"suggestion","cause":"减去负数应等于加上其相反数，即 8−(−1.5)=8+1.5，而非 8−1.5；疑似漏掉“负负得正”的符号变化。建议核对减号与负号相邻时的化简依据。","quote":"8−1.5","card_id":null,"model":"deepseek-flash","tokens":259,"version":"step-assist-1"}},{"code":"示例 16","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 16","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 16","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 17","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 17","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 17","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 17","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 17","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 17","number":6,"question":"解方程 3(x−2)=6","answer":"3x−2=6","reference":"x=4","kind":"local","reason":"可能只乘了字母项，括号内的常数也要乘以 3。"},{"code":"示例 17","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 17","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 18","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 18","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 18","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 18","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 18","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 18","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 18","number":7,"question":"计算 8−(−5)","answer":"3","reference":"13","kind":"local","reason":"可能把减去负数当成减去正数。"},{"code":"示例 18","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 19","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 19","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 19","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 19","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 19","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 19","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 19","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 19","number":8,"question":"化简 9m−m","answer":"10m","reference":"8m","kind":"local","reason":"可能忽略了第二项系数前的减号。"},{"code":"示例 20","number":1,"question":"展开 7(3+y)","answer":"21+y","reference":"21+7y","kind":"optional","reason":"本机发现不等价步骤，具体错因待核对。","replay":{"state":"suggestion","cause":"分配律展开 7(3+y)=21+7y，该行漏乘 y 的系数 7，只把常数项乘了；核对时检查括号内每一项是否都乘了括号外的因数。","quote":"21+y","card_id":null,"model":"deepseek-flash","tokens":240,"version":"step-assist-1"}},{"code":"示例 20","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 20","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 20","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 20","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 20","number":6,"question":"解方程 3(x−2)=6","answer":"[无法辨认]","reference":"x=4","kind":"manual","reason":"作答不清或缺失，请核对原图。"},{"code":"示例 20","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 20","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 21","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 21","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 21","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 21","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 21","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 21","number":6,"question":"解方程 3(x−2)=6","answer":"3x−2=6","reference":"x=4","kind":"local","reason":"可能只乘了字母项，括号内的常数也要乘以 3。"},{"code":"示例 21","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 21","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 22","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 22","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 22","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 22","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 22","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 22","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 22","number":7,"question":"计算 8−(−5)","answer":"3","reference":"13","kind":"local","reason":"可能把减去负数当成减去正数。"},{"code":"示例 22","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 23","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 23","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 23","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 23","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 23","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 23","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 23","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 23","number":8,"question":"化简 9m−m","answer":"10m","reference":"8m","kind":"local","reason":"可能忽略了第二项系数前的减号。"},{"code":"示例 24","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 24","number":2,"question":"解方程 11+3y=17","answer":"3y=17+11","reference":"y=2","kind":"optional","reason":"本机发现不等价步骤，具体错因待核对。","replay":{"state":"suggestion","cause":"移项时11未变号，应由11+3y=17得3y=17-11；核对移项法则，两边同时减11。","quote":"3y=17+11","card_id":null,"model":"deepseek-flash","tokens":243,"version":"step-assist-1"}},{"code":"示例 24","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 24","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 24","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 24","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 24","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 24","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 25","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 25","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 25","number":3,"question":"化简 −6a−2a","answer":"0","reference":"−8a","kind":"manual","reason":"满分与验算冲突"},{"code":"示例 25","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 25","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 25","number":6,"question":"解方程 3(x−2)=6","answer":"3x−2=6","reference":"x=4","kind":"local","reason":"可能只乘了字母项，括号内的常数也要乘以 3。"},{"code":"示例 25","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 25","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 26","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 26","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 26","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 26","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 26","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 26","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 26","number":7,"question":"计算 8−(−5)","answer":"3","reference":"13","kind":"local","reason":"可能把减去负数当成减去正数。"},{"code":"示例 26","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 27","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 27","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 27","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 27","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 27","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 27","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 27","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 27","number":8,"question":"化简 9m−m","answer":"10m","reference":"8m","kind":"local","reason":"可能忽略了第二项系数前的减号。"},{"code":"示例 28","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 28","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 28","number":3,"question":"化简 −6a−2a","answer":"−4a","reference":"−8a","kind":"optional","reason":"本机发现不等价步骤，具体错因待核对。","replay":{"state":"suggestion","cause":"题目为 −6a−2a，合并同类项应为 (−6−2)a=−8a；该行写成 −4a，可能是把减号误作加号（−6+2=−4），或丢掉负号只算 6−2。建议核对两项符号后合并系数。","quote":"−4a","card_id":null,"model":"deepseek-flash","tokens":261,"version":"step-assist-1"}},{"code":"示例 28","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 28","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 28","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 28","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 28","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 29","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 29","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 29","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 29","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 29","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 29","number":6,"question":"解方程 3(x−2)=6","answer":"3x−2=6","reference":"x=4","kind":"local","reason":"可能只乘了字母项，括号内的常数也要乘以 3。"},{"code":"示例 29","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 29","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 30","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 30","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 30","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 30","number":4,"question":"计算 3/8+2/5","answer":"[无法辨认]","reference":"31/40","kind":"manual","reason":"作答不清或缺失，请核对原图。"},{"code":"示例 30","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 30","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 30","number":7,"question":"计算 8−(−5)","answer":"3","reference":"13","kind":"local","reason":"可能把减去负数当成减去正数。"},{"code":"示例 30","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 31","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 31","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 31","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 31","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 31","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 31","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 31","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 31","number":8,"question":"化简 9m−m","answer":"10m","reference":"8m","kind":"local","reason":"可能忽略了第二项系数前的减号。"},{"code":"示例 32","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 32","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 32","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 32","number":4,"question":"计算 3/8+2/5","answer":"\\frac{3+2}{8+5}","reference":"31/40","kind":"optional","reason":"本机发现不等价步骤，具体错因待核对。","replay":{"state":"suggestion","cause":"异分母分数相加需先通分，不能把分子、分母分别相加；应化为 15/40+16/40=31/40。建议核对异分母分数加法的运算法则。","quote":"\\frac{3+2}{8+5}","card_id":null,"model":"deepseek-flash","tokens":262,"version":"step-assist-1"}},{"code":"示例 32","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 32","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 32","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 32","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 33","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 33","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 33","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 33","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 33","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 33","number":6,"question":"解方程 3(x−2)=6","answer":"3x−2=6","reference":"x=4","kind":"local","reason":"可能只乘了字母项，括号内的常数也要乘以 3。"},{"code":"示例 33","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 33","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 34","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 34","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 34","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 34","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 34","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 34","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 34","number":7,"question":"计算 8−(−5)","answer":"3","reference":"13","kind":"local","reason":"可能把减去负数当成减去正数。"},{"code":"示例 34","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 35","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 35","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 35","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 35","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 35","number":5,"question":"计算 8−(−1.5)","answer":"0","reference":"9.5","kind":"manual","reason":"满分与验算冲突"},{"code":"示例 35","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 35","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 35","number":8,"question":"化简 9m−m","answer":"10m","reference":"8m","kind":"local","reason":"可能忽略了第二项系数前的减号。"},{"code":"示例 36","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 36","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 36","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 36","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 36","number":5,"question":"计算 8−(−1.5)","answer":"8−1.5","reference":"9.5","kind":"optional","reason":"本机发现不等价步骤，具体错因待核对。","replay":{"state":"suggestion","cause":"减去负数应等于加上其相反数，即 8−(−1.5)=8+1.5，而非 8−1.5；疑似漏掉“负负得正”的符号变化。建议核对减号与负号相邻时的化简依据。","quote":"8−1.5","card_id":null,"model":"deepseek-flash","tokens":259,"version":"step-assist-1"}},{"code":"示例 36","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 36","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 36","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 37","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 37","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 37","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 37","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 37","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 37","number":6,"question":"解方程 3(x−2)=6","answer":"3x−2=6","reference":"x=4","kind":"local","reason":"可能只乘了字母项，括号内的常数也要乘以 3。"},{"code":"示例 37","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 37","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 38","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 38","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 38","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 38","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 38","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 38","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 38","number":7,"question":"计算 8−(−5)","answer":"3","reference":"13","kind":"local","reason":"可能把减去负数当成减去正数。"},{"code":"示例 38","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"},{"code":"示例 39","number":1,"question":"展开 7(3+y)","answer":"21+7y","reference":"21+7y","kind":"correct","reason":"合成正确作答"},{"code":"示例 39","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 39","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 39","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 39","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 39","number":6,"question":"解方程 3(x−2)=6","answer":"x=4","reference":"x=4","kind":"correct","reason":"合成正确作答"},{"code":"示例 39","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 39","number":8,"question":"化简 9m−m","answer":"10m","reference":"8m","kind":"local","reason":"可能忽略了第二项系数前的减号。"},{"code":"示例 40","number":1,"question":"展开 7(3+y)","answer":"21+y","reference":"21+7y","kind":"optional","reason":"本机发现不等价步骤，具体错因待核对。","replay":{"state":"suggestion","cause":"分配律展开 7(3+y)=21+7y，该行漏乘 y 的系数 7，只把常数项乘了；核对时检查括号内每一项是否都乘了括号外的因数。","quote":"21+y","card_id":null,"model":"deepseek-flash","tokens":240,"version":"step-assist-1"}},{"code":"示例 40","number":2,"question":"解方程 11+3y=17","answer":"y=2","reference":"y=2","kind":"correct","reason":"合成正确作答"},{"code":"示例 40","number":3,"question":"化简 −6a−2a","answer":"−8a","reference":"−8a","kind":"correct","reason":"合成正确作答"},{"code":"示例 40","number":4,"question":"计算 3/8+2/5","answer":"31/40","reference":"31/40","kind":"correct","reason":"合成正确作答"},{"code":"示例 40","number":5,"question":"计算 8−(−1.5)","answer":"9.5","reference":"9.5","kind":"correct","reason":"合成正确作答"},{"code":"示例 40","number":6,"question":"解方程 3(x−2)=6","answer":"[无法辨认]","reference":"x=4","kind":"manual","reason":"作答不清或缺失，请核对原图。"},{"code":"示例 40","number":7,"question":"计算 8−(−5)","answer":"13","reference":"13","kind":"correct","reason":"合成正确作答"},{"code":"示例 40","number":8,"question":"化简 9m−m","answer":"8m","reference":"8m","kind":"correct","reason":"合成正确作答"}],cards=[{"title":"合并同类项","tags":["同类项","整式加减","整式的加减"],"rule":"先按字母与指数分组，只合并同组的系数。","question":"合并同类项 7a+2b-3a+b","answer":"4a+3b","section":"2.4","pitfall":"把字母相同但指数不同的项也合并。","variant":{"question":"合并同类项 6a−b−8a+4b","answer":"−2a+3b"},"id":"LB-001","links":[{"kind":"前置","card_id":"LB-009","title":"有理数加减","section":"1.7 有理数的减法","volume":"7a"},{"kind":"前置","card_id":"LB-022","title":"单项式的系数与次数","section":"2.3 整式","volume":"7a"},{"kind":"后续","card_id":"LB-101","title":"移项与变号","section":"5.2 解一元一次方程","volume":"7b"},{"kind":"关联","card_id":"LB-112","title":"辨别非同类项","section":"2.4 整式的加减","volume":"7a"}],"volume":"7a","sectionName":"2.4 整式的加减"},{"title":"去括号","tags":["括号","分配律","展开","漏乘"],"rule":"括号前的因子要乘到每一项。负号相当于乘以 −1。","question":"展开 -3(x-2)","answer":"-3x+6","section":"2.4","pitfall":"只给括号里的第一项乘系数。","variant":{"question":"展开 −2(3x+5)","answer":"−6x−10"},"id":"LB-002","links":[{"kind":"前置","card_id":"LB-016","title":"有理数的乘法","section":"1.9 有理数的乘法","volume":"7a"},{"kind":"后续","card_id":"LB-104","title":"提公因式法","section":"11.5 因式分解","volume":"8a"}],"volume":"7a","sectionName":"2.4 整式的加减"},{"title":"有理数混合运算","tags":["混合运算","运算顺序","先乘除"],"rule":"先算括号内，再算乘方、乘除和加减，同级运算从左到右。","question":"计算 7-2×(-4)","answer":"15","section":"1.12","pitfall":"从左往右先做减法。","variant":{"question":"计算 9+3×(−5)","answer":"−6"},"id":"LB-004","links":[],"volume":"7a","sectionName":"1.12 有理数的混合运算"},{"title":"乘方与负号","tags":["乘方","平方","负号与幂"],"rule":"区分负号在幂的外部还是底数的一部分。","question":"计算 -3²+(-2)²","answer":"-5","section":"1.11","pitfall":"把幂前面的负号当作底数的一部分。","variant":{"question":"计算 (−3)²−2²","answer":"5"},"id":"LB-005","links":[{"kind":"后续","card_id":"LB-103","title":"算术平方根","section":"10.1 平方根和立方根","volume":"8a"},{"kind":"后续","card_id":"LB-110","title":"二次函数的顶点","section":"25.2 二次函数的图象和性质","volume":"9b"},{"kind":"关联","card_id":"LB-114","title":"负底数的幂的符号","section":"1.11 有理数的乘方","volume":"7a"}],"volume":"7a","sectionName":"1.11 有理数的乘方"},{"title":"有理数乘除","tags":["有理数除法","乘除","除数","倒数"],"rule":"除以非零数等于乘以它的倒数，再按乘法法则确定符号。","question":"计算 (-9)÷(-3)","answer":"3","section":"1.10","pitfall":"把被除数和除数同时取倒数。","variant":{"question":"计算 (−12)÷3","answer":"−4"},"id":"LB-006","links":[{"kind":"后续","card_id":"LB-102","title":"不等式两边同除负数","section":"7.3 解一元一次不等式","volume":"7b"}],"volume":"7a","sectionName":"1.10 有理数的除法"},{"title":"分数加减","tags":["分数","通分","异分母"],"rule":"先通分再加减分子；数值等价与是否最简要分开判断。","question":"计算 1/2+1/3","answer":"5/6","section":"1.6","pitfall":"把两个分母直接相加。","variant":{"question":"计算 1/4+1/6","answer":"5/12"},"id":"LB-007","links":[{"kind":"前置","card_id":"LB-009","title":"有理数加减","section":"1.7 有理数的减法","volume":"7a"},{"kind":"后续","card_id":"LB-120","title":"圆中弧长的计算","section":"26.3 圆中的计算问题","volume":"9b"}],"volume":"7a","sectionName":"1.6 有理数的加法"},{"title":"绝对值","tags":["绝对值","数轴距离"],"rule":"绝对值表示到原点的距离，零的绝对值是零。","question":"计算 |-7|","answer":"7","section":"1.4","pitfall":"保留绝对值符号内的负号。","variant":{"question":"求 −2.5 的绝对值","answer":"2.5"},"id":"LB-008","links":[{"kind":"关联","card_id":"LB-103","title":"算术平方根","section":"10.1 平方根和立方根","volume":"8a"},{"kind":"后续","card_id":"LB-115","title":"数轴上两点的距离","section":"1.2 数轴","volume":"7a"}],"volume":"7a","sectionName":"1.4 绝对值"},{"title":"有理数加减","tags":["有理数减法","减去负数"],"rule":"减去一个数等于加上它的相反数，保留每个数本身的符号。","question":"计算 -5-(-9)","answer":"4","section":"1.7","pitfall":"把减去负数当成减去正数。","variant":{"question":"计算 −7−(−3)","answer":"−4"},"id":"LB-009","links":[{"kind":"后续","card_id":"LB-001","title":"合并同类项","section":"2.4 整式的加减","volume":"7a"},{"kind":"后续","card_id":"LB-007","title":"分数加减","section":"1.6 有理数的加法","volume":"7a"},{"kind":"前置","card_id":"LB-012","title":"相反数","section":"1.3 相反数","volume":"7a"},{"kind":"后续","card_id":"LB-101","title":"移项与变号","section":"5.2 解一元一次方程","volume":"7b"}],"volume":"7a","sectionName":"1.7 有理数的减法"},{"title":"正数与负数","tags":["正数","负数","有理数的引入","正负数"],"rule":"先约定正方向，零既非正数也非负数。","question":"收入为正，支出 12 元记作多少元？","answer":"−12 元","section":"1.1","pitfall":"把零归为正数。","variant":{"question":"低于基准面 3 米记作 −3 米，位于基准面记作多少米？","answer":"0 米"},"id":"LB-010","links":[],"volume":"7a","sectionName":"1.1 有理数的引入"},{"title":"数轴","tags":["数轴","单位长度"],"rule":"向右移动加上移动量，向左移动减去移动量。","question":"在数轴上从 −3 向右移动 5 个单位到哪里？","answer":"2","section":"1.2","pitfall":"数刻度线的条数，漏看单位长度。","variant":{"question":"从 −2 向左移动 3 个单位到哪里？","answer":"−5"},"id":"LB-011","links":[{"kind":"后续","card_id":"LB-115","title":"数轴上两点的距离","section":"1.2 数轴","volume":"7a"}],"volume":"7a","sectionName":"1.2 数轴"},{"title":"相反数","tags":["相反数"],"rule":"互为相反数的两个数相加为零。","question":"−2.5 的相反数是多少？","answer":"2.5","section":"1.3","pitfall":"误把相反数当成倒数。","variant":{"question":"0 的相反数是多少？","answer":"0"},"id":"LB-012","links":[{"kind":"后续","card_id":"LB-009","title":"有理数加减","section":"1.7 有理数的减法","volume":"7a"}],"volume":"7a","sectionName":"1.3 相反数"},{"title":"有理数大小比较","tags":["比较大小","大小比较","哪个大"],"rule":"两个负数中，绝对值大的数反而小。","question":"比较 −7 和 −11 的大小。","answer":"−7＞−11","section":"1.5","pitfall":"比较两个负数时只比绝对值。","variant":{"question":"比较 −0.3 和 −0.25 的大小。","answer":"−0.3＜−0.25"},"id":"LB-013","links":[{"kind":"后续","card_id":"LB-102","title":"不等式两边同除负数","section":"7.3 解一元一次不等式","volume":"7b"}],"volume":"7a","sectionName":"1.5 有理数的大小比较"},{"title":"异号两数相加","tags":["异号相加","有理数的加法"],"rule":"用较大的绝对值减较小的，取绝对值较大的加数的符号。绝对值相等时和为零。","question":"计算 −6+9","answer":"3","section":"1.6","pitfall":"把绝对值直接相加。","variant":{"question":"计算 −11+7","answer":"−4"},"id":"LB-014","links":[],"volume":"7a","sectionName":"1.6 有理数的加法"},{"title":"加减混合运算","tags":["加减混合","加减法统一"],"rule":"先将减法化为加法，再带着符号分组求和。","question":"计算 −8+3−(−5)","answer":"0","section":"1.8","pitfall":"交换顺序时没带上每一项的符号。","variant":{"question":"计算 5−(−4)−12","answer":"−3"},"id":"LB-015","links":[],"volume":"7a","sectionName":"1.8 有理数的加减混合运算"},{"title":"有理数的乘法","tags":["有理数乘法","负因数"],"rule":"非零因数相乘，负因数个数为奇数时积为负，偶数时积为正。","question":"计算 (−3)×(−2)×4","answer":"24","section":"1.9","pitfall":"根据因数总数判断积的符号。","variant":{"question":"计算 (−3)×(−2)×(−4)","answer":"−24"},"id":"LB-016","links":[{"kind":"后续","card_id":"LB-002","title":"去括号","section":"2.4 整式的加减","volume":"7a"},{"kind":"后续","card_id":"LB-114","title":"负底数的幂的符号","section":"1.11 有理数的乘方","volume":"7a"}],"volume":"7a","sectionName":"1.9 有理数的乘法"},{"title":"科学记数法","tags":["科学记数法","科学计数法"],"rule":"把大于 10 的正数写成一个不小于 1 且小于 10 的数与 10 的整数次幂的积。","question":"用科学记数法表示 42000。","answer":"4.2×10⁴","section":"1.11","pitfall":"小数点移动位数多算一位。","variant":{"question":"用科学记数法表示 630000。","answer":"6.3×10⁵"},"id":"LB-017","links":[{"kind":"关联","card_id":"LB-111","title":"近似值末尾的零","section":"1.13 近似数","volume":"7a"}],"volume":"7a","sectionName":"1.11 有理数的乘方"},{"title":"近似数","tags":["近似数","精确到","四舍五入"],"rule":"按指定位的下一位四舍五入，保留到要求的位数。","question":"将 8.346 四舍五入到十分位。","answer":"8.3","section":"1.13","pitfall":"舍入后删掉末尾表示精度的零。","variant":{"question":"将 3.997 四舍五入到百分位。","answer":"4.00"},"id":"LB-018","links":[{"kind":"后续","card_id":"LB-111","title":"近似值末尾的零","section":"1.13 近似数","volume":"7a"}],"volume":"7a","sectionName":"1.13 近似数"},{"title":"用计算器进行计算","tags":["计算器"],"rule":"先核对屏幕上的算式和括号，再估算检查结果。","question":"用计算器计算 24÷(2+4)。","answer":"4","section":"1.14","pitfall":"输入时遗漏分母的括号。","variant":{"question":"用计算器计算 36÷(3+6)。","answer":"4"},"id":"LB-019","links":[],"volume":"7a","sectionName":"1.14 用计算器进行计算"},{"title":"列代数式","tags":["列代数式","用代数式表示"],"rule":"找出最后一步运算，用括号表示先算的整体。","question":"用代数式表示 x 的两倍与 3 的和。","answer":"2x+3","section":"2.1","pitfall":"混淆先加后乘和先乘后加。","variant":{"question":"用代数式表示 x 与 3 的和的两倍。","answer":"2(x+3)"},"id":"LB-020","links":[{"kind":"后续","card_id":"LB-119","title":"相似三角形的周长比","section":"22.3 相似三角形","volume":"9a"}],"volume":"7a","sectionName":"2.1 列代数式"},{"title":"代数式的值","tags":["代入求值","代数式的值","代数式求值"],"rule":"用括号包住代入的负数，按原来的运算顺序计算。","question":"当 x=−3 时，求 2x+5 的值。","answer":"−1","section":"2.2","pitfall":"代入负数时漏写括号。","variant":{"question":"当 x=−2 时，求 3x² 的值。","answer":"12"},"id":"LB-021","links":[{"kind":"后续","card_id":"LB-106","title":"一次函数的增减性","section":"16.3 一次函数","volume":"8b"},{"kind":"后续","card_id":"LB-118","title":"反比例函数求常数","section":"16.4 反比例函数","volume":"8b"},{"kind":"后续","card_id":"LB-120","title":"圆中弧长的计算","section":"26.3 圆中的计算问题","volume":"9b"}],"volume":"7a","sectionName":"2.2 代数式的值"},{"title":"单项式的系数与次数","tags":["单项式","系数与次数","单项式的次数"],"rule":"系数包含符号，次数为所有字母指数之和。","question":"写出单项式 −4a²b 的系数与次数。","answer":"系数 −4，次数 3","section":"2.3","pitfall":"把系数计入次数或遗漏系数的负号。","variant":{"question":"写出 −ab³ 的系数与次数。","answer":"系数 −1，次数 4"},"id":"LB-022","links":[{"kind":"后续","card_id":"LB-001","title":"合并同类项","section":"2.4 整式的加减","volume":"7a"},{"kind":"后续","card_id":"LB-104","title":"提公因式法","section":"11.5 因式分解","volume":"8a"},{"kind":"后续","card_id":"LB-109","title":"二次函数的定义","section":"25.1 认识二次函数","volume":"9b"},{"kind":"后续","card_id":"LB-112","title":"辨别非同类项","section":"2.4 整式的加减","volume":"7a"}],"volume":"7a","sectionName":"2.3 整式"},{"title":"正方体的面、棱和顶点","tags":["正方体的棱","正方体的顶点","正方体有几"],"rule":"正方体有 6 个面、12 条棱和 8 个顶点，每条棱由两个面共用。","pitfall":"把每个面的四条边都当成不同的棱。","section":"3.1","question":"正方体有几条棱？","answer":"12 条","variant":{"question":"正方体有几个顶点？","answer":"8 个"},"id":"LB-023","links":[],"volume":"7a","sectionName":"3.1 生活中的立体图形"},{"title":"从不同方向观察立体图形","tags":["俯视图","主视图","左视图","从上面看"],"rule":"观察由相同小正方体搭成的物体时，俯视图只反映底面所占位置，同一列的高度不改变它的俯视图。","pitfall":"把叠放的方块数当成俯视图中的方格数。","section":"3.2","question":"三个相同小正方体竖直对齐叠放，俯视图有几个方格？","answer":"1 个","variant":{"question":"两列小正方体并排紧贴，一列高 2 层，另一列高 3 层，俯视图有几个方格？","answer":"2 个"},"id":"LB-024","links":[],"volume":"7a","sectionName":"3.2 立体图形的视图"},{"title":"正方体的展开图","tags":["正方体展开图","表面展开图","正方体的展开图"],"rule":"正方体沿棱剪开成连在一起的平面展开图，六个面不重叠，面积之和等于表面积。","pitfall":"把展开图中的公共边重复算入外周长。","section":"3.3","question":"棱长为 2 厘米的正方体的展开图面积是多少？","answer":"24 平方厘米","variant":{"question":"棱长为 3 厘米的正方体的展开图面积是多少？","answer":"54 平方厘米"},"id":"LB-025","links":[],"volume":"7a","sectionName":"3.3 立体图形的表面展开图"},{"title":"多边形的边和顶点","tags":["多边形","五边形","六边形"],"rule":"简单多边形的边数与顶点数相等，每个顶点连接两条相邻的边。","pitfall":"把对角线也当成多边形的边。","section":"3.4","question":"一个六边形有几个顶点？","answer":"6 个","variant":{"question":"一个有 5 个顶点的多边形有几条边？","answer":"5 条"},"id":"LB-026","links":[],"volume":"7a","sectionName":"3.4 平面图形"},{"title":"直线、射线和线段","tags":["线段中点","线段的中点","射线的端点","线段的端点","两点确定"],"rule":"直线没有端点，射线有一个端点，线段有两个端点。线段中点把线段分为等长的两段。","pitfall":"把射线看成可以量出全长的线段。","section":"3.5","question":"点 M 是线段 AB 的中点，AB 长 14 厘米，求 AM 的长。","answer":"7 厘米","variant":{"question":"点 P 是线段 CD 的中点，CP 长 9 厘米，求 CD 的长。","answer":"18 厘米"},"id":"LB-027","links":[{"kind":"后续","card_id":"LB-116","title":"平移中的对应线段","section":"9.2 平移","volume":"7b"}],"volume":"7a","sectionName":"3.5 最基本的图形——点和线"},{"title":"角平分线","tags":["角平分线","平分∠","平分角"],"rule":"从角的顶点出发，在角的内部把角分成两个相等的角的射线是这个角的平分线。","pitfall":"把整个角的度数当成其中一半。","section":"3.6","question":"射线 OC 平分∠AOB，∠AOB 为 76°，求∠AOC。","answer":"38°","variant":{"question":"射线 OD 平分∠AOB，∠AOD 为 32°，求∠AOB。","answer":"64°"},"id":"LB-028","links":[],"volume":"7a","sectionName":"3.6 角"},{"title":"对顶角与邻补角","tags":["对顶角","邻补角","两直线相交"],"rule":"两条直线相交时，对顶角相等，邻补角之和为 180°。","pitfall":"把有一条公共边的邻补角当成对顶角。","section":"4.1","question":"两直线相交，一个角为 58°，求它的邻补角。","answer":"122°","variant":{"question":"两直线相交，一个角为 127°，求它的对顶角。","answer":"127°"},"id":"LB-029","links":[{"kind":"后续","card_id":"LB-113","title":"相交线中的邻补角计算","section":"4.1 相交线","volume":"7a"}],"volume":"7a","sectionName":"4.1 相交线"},{"title":"平行线的性质","tags":["同位角","内错角","同旁内角","平行线的性质"],"rule":"两条平行直线被第三条直线所截，同位角相等，内错角相等，同旁内角互补。","pitfall":"没有确认两条直线平行就断定同位角相等。","section":"4.2","question":"两条平行线被第三条直线所截，一对同旁内角中有一个为 68°，另一个是多少度？","answer":"112°","variant":{"question":"两条平行线被第三条直线所截，一对内错角中有一个为 73°，另一个是多少度？","answer":"73°"},"id":"LB-030","links":[{"kind":"关联","card_id":"LB-113","title":"相交线中的邻补角计算","section":"4.1 相交线","volume":"7a"},{"kind":"后续","card_id":"LB-116","title":"平移中的对应线段","section":"9.2 平移","volume":"7b"}],"volume":"7a","sectionName":"4.2 平行线"},{"id":"LB-031","title":"同号两数相加","tags":["同号相加","同号两数相加"],"section":"1.6","rule":"两个同号的有理数相加，取共同的符号，并把绝对值相加。任何数与零相加仍得这个数。","pitfall":"两个负数相加时把结果写成正数。","question":"计算 (−7)+(−4)","answer":"−11","variant":{"question":"计算 (−13)+(−8)","answer":"−21"},"links":[],"volume":"7a","sectionName":"1.6 有理数的加法"},{"id":"LB-101","section":"5.2","title":"移项与变号","tags":["移项","一元一次方程移项"],"rule":"移项相当于在等式两边同时加上或减去同一项。","pitfall":"移过等号后仍保留原符号。","question":"解方程 x+7=12","answer":"x=5","variant":{"question":"解方程 x−4=9","answer":"x=13"},"allow_model":false,"requires":["LB-001"],"links":[{"kind":"前置","card_id":"LB-001","title":"合并同类项","section":"2.4 整式的加减","volume":"7a"},{"kind":"前置","card_id":"LB-009","title":"有理数加减","section":"1.7 有理数的减法","volume":"7a"},{"kind":"后续","card_id":"LB-105","title":"分式方程验根","section":"15.3 可化为一元一次方程的分式方程","volume":"8b"},{"kind":"后续","card_id":"LB-108","title":"因式分解解一元二次方程","section":"21.2 一元二次方程的解法","volume":"9a"}],"volume":"7b","sectionName":"5.2 解一元一次方程"},{"id":"LB-102","section":"7.3","title":"不等式两边同除负数","tags":["解不等式","不等号方向"],"rule":"两边同除以负数时，不等号方向改变。","pitfall":"照搬等式变形，忘记改变方向。","question":"解不等式 −2x>8","answer":"x\u003c−4","variant":{"question":"解不等式 −3x≤9","answer":"x≥−3"},"allow_model":false,"requires":["LB-013","LB-006"],"links":[{"kind":"前置","card_id":"LB-006","title":"有理数乘除","section":"1.10 有理数的除法","volume":"7a"},{"kind":"前置","card_id":"LB-013","title":"有理数大小比较","section":"1.5 有理数的大小比较","volume":"7a"},{"kind":"后续","card_id":"LB-107","title":"二次根式的取值条件","section":"20.1 认识二次根式","volume":"9a"}],"volume":"7b","sectionName":"7.3 解一元一次不等式"},{"id":"LB-103","section":"10.1","title":"算术平方根","tags":["算术平方根","平方根"],"rule":"非负数 a 的算术平方根是平方等于 a 的非负数。","pitfall":"把两个平方根都写成算术平方根。","question":"49 的算术平方根是多少？","answer":"7","variant":{"question":"81 的算术平方根是多少？","answer":"9"},"allow_model":false,"requires":["LB-005"],"links":[{"kind":"前置","card_id":"LB-005","title":"乘方与负号","section":"1.11 有理数的乘方","volume":"7a"},{"kind":"关联","card_id":"LB-008","title":"绝对值","section":"1.4 绝对值","volume":"7a"},{"kind":"后续","card_id":"LB-107","title":"二次根式的取值条件","section":"20.1 认识二次根式","volume":"9a"},{"kind":"后续","card_id":"LB-117","title":"勾股定理求斜边","section":"13.1 勾股定理及其逆定理","volume":"8a"}],"volume":"8a","sectionName":"10.1 平方根和立方根"},{"id":"LB-104","section":"11.5","title":"提公因式法","tags":["提公因式","因式分解"],"rule":"找出各项共有的因式，提到括号外，再展开复查。","pitfall":"提出整项后漏写括号里的 1。","question":"因式分解 3x²+3x","answer":"3x(x+1)","variant":{"question":"因式分解 5a²−5a","answer":"5a(a−1)"},"allow_model":false,"requires":["LB-002","LB-022"],"links":[{"kind":"前置","card_id":"LB-002","title":"去括号","section":"2.4 整式的加减","volume":"7a"},{"kind":"前置","card_id":"LB-022","title":"单项式的系数与次数","section":"2.3 整式","volume":"7a"},{"kind":"后续","card_id":"LB-108","title":"因式分解解一元二次方程","section":"21.2 一元二次方程的解法","volume":"9a"}],"volume":"8a","sectionName":"11.5 因式分解"},{"id":"LB-105","section":"15.3","title":"分式方程验根","tags":["分式方程","增根"],"rule":"先排除使分母为零的值。去分母求解后代回原式检验。","pitfall":"把使原分母为零的值当成解。","question":"解分式方程 6/(x−1)=3","answer":"x=3","variant":{"question":"解分式方程 4/(x+2)=2","answer":"x=0"},"allow_model":false,"requires":["LB-101"],"links":[{"kind":"前置","card_id":"LB-101","title":"移项与变号","section":"5.2 解一元一次方程","volume":"7b"}],"volume":"8b","sectionName":"15.3 可化为一元一次方程的分式方程"},{"id":"LB-106","section":"16.3","title":"一次函数的增减性","tags":["一次函数","函数增减性"],"rule":"在 y=kx+b 中，k 为正时 y 随 x 增大而增大，k 为负时相反。","pitfall":"根据常数项正负判断增减性。","question":"一次函数 y=−2x+5 随 x 增大如何变化？","answer":"减小","variant":{"question":"一次函数 y=3x−7 随 x 增大如何变化？","answer":"增大"},"allow_model":false,"requires":["LB-021"],"links":[{"kind":"前置","card_id":"LB-021","title":"代数式的值","section":"2.2 代数式的值","volume":"7a"},{"kind":"关联","card_id":"LB-109","title":"二次函数的定义","section":"25.1 认识二次函数","volume":"9b"}],"volume":"8b","sectionName":"16.3 一次函数"},{"id":"LB-107","section":"20.1","title":"二次根式的取值条件","tags":["二次根式","被开方数"],"rule":"实数范围内，平方根号内的式子必须大于或等于零。","pitfall":"漏掉被开方数为零的情形。","question":"√(x−3) 有意义时 x 的范围是什么？","answer":"x≥3","variant":{"question":"√(8−2x) 有意义时 x 的范围是什么？","answer":"x≤4"},"allow_model":false,"requires":["LB-103","LB-102"],"links":[{"kind":"前置","card_id":"LB-102","title":"不等式两边同除负数","section":"7.3 解一元一次不等式","volume":"7b"},{"kind":"前置","card_id":"LB-103","title":"算术平方根","section":"10.1 平方根和立方根","volume":"8a"}],"volume":"9a","sectionName":"20.1 认识二次根式"},{"id":"LB-108","section":"21.2","title":"因式分解解一元二次方程","tags":["一元二次方程","因式分解","积为零"],"rule":"整理为两个一次因式的积等于零，再分别令每个因式为零。","pitfall":"直接除以含未知数的因式导致漏根。","question":"解一元二次方程 x²−4x=0","answer":"x=0 或 x=4","variant":{"question":"解一元二次方程 x²+7x=0","answer":"x=0 或 x=−7"},"allow_model":false,"requires":["LB-104","LB-101"],"links":[{"kind":"前置","card_id":"LB-101","title":"移项与变号","section":"5.2 解一元一次方程","volume":"7b"},{"kind":"前置","card_id":"LB-104","title":"提公因式法","section":"11.5 因式分解","volume":"8a"},{"kind":"关联","card_id":"LB-110","title":"二次函数的顶点","section":"25.2 二次函数的图象和性质","volume":"9b"}],"volume":"9a","sectionName":"21.2 一元二次方程的解法"},{"id":"LB-109","section":"25.1","title":"二次函数的定义","tags":["二次函数","二次项系数"],"rule":"形如 y=ax²+bx+c 且 a≠0 的函数是二次函数。","pitfall":"未检查二次项系数是否为零。","question":"y=(m−3)x²+x 是二次函数时 m 满足什么条件？","answer":"m≠3","variant":{"question":"y=(m+5)x²−2 是二次函数时 m 满足什么条件？","answer":"m≠−5"},"allow_model":false,"requires":["LB-022"],"links":[{"kind":"前置","card_id":"LB-022","title":"单项式的系数与次数","section":"2.3 整式","volume":"7a"},{"kind":"关联","card_id":"LB-106","title":"一次函数的增减性","section":"16.3 一次函数","volume":"8b"},{"kind":"后续","card_id":"LB-110","title":"二次函数的顶点","section":"25.2 二次函数的图象和性质","volume":"9b"}],"volume":"9b","sectionName":"25.1 认识二次函数"},{"id":"LB-110","section":"25.2","title":"二次函数的顶点","tags":["顶点式","抛物线","二次函数"],"rule":"当 a≠0 时，y=a(x−h)²+k 的顶点为 (h,k)。","pitfall":"直接照抄括号内的常数及其符号。","question":"抛物线 y=2(x−3)²+1 的顶点是什么？","answer":"(3,1)","variant":{"question":"抛物线 y=−(x+2)²−4 的顶点是什么？","answer":"(−2,−4)"},"allow_model":false,"requires":["LB-109","LB-005"],"links":[{"kind":"前置","card_id":"LB-005","title":"乘方与负号","section":"1.11 有理数的乘方","volume":"7a"},{"kind":"关联","card_id":"LB-108","title":"因式分解解一元二次方程","section":"21.2 一元二次方程的解法","volume":"9a"},{"kind":"前置","card_id":"LB-109","title":"二次函数的定义","section":"25.1 认识二次函数","volume":"9b"}],"volume":"9b","sectionName":"25.2 二次函数的图象和性质"},{"id":"LB-111","section":"1.13","title":"近似值末尾的零","tags":["末尾的零","补零保留位数"],"rule":"先按要求舍入，再写足指定位数。近似值末尾的零表示精确到哪一位。","pitfall":"把保留两位小数的 3.40 写成 3.4，丢失精度信息。","question":"3.396 保留两位小数","answer":"3.40","variant":{"question":"7.996 保留两位小数","answer":"8.00"},"allow_model":false,"requires":["LB-018"],"source":"落笔原创易错点 · v1","links":[{"kind":"关联","card_id":"LB-017","title":"科学记数法","section":"1.11 有理数的乘方","volume":"7a"},{"kind":"前置","card_id":"LB-018","title":"近似数","section":"1.13 近似数","volume":"7a"}],"volume":"7a","sectionName":"1.13 近似数"},{"id":"LB-112","section":"2.4","title":"辨别非同类项","tags":["非同类项","字母顺序不同"],"rule":"比较每个字母对应的指数。字母顺序可以不同，总次数相同仍可能不是同类项。","pitfall":"只看总次数，忽略指数分别属于哪个字母。","question":"2a²b 与 3ab² 能否合并？","answer":"不能，a 的指数不同。","variant":{"question":"4xy² 与 −y²x 能否合并？","answer":"可以，合并为 3xy²。"},"allow_model":false,"requires":["LB-022"],"source":"落笔原创易错点 · v1","links":[{"kind":"关联","card_id":"LB-001","title":"合并同类项","section":"2.4 整式的加减","volume":"7a"},{"kind":"前置","card_id":"LB-022","title":"单项式的系数与次数","section":"2.3 整式","volume":"7a"}],"volume":"7a","sectionName":"2.4 整式的加减"},{"id":"LB-113","section":"4.1","title":"相交线中的邻补角计算","tags":["邻补角计算","求邻补角"],"rule":"相邻两角有公共边，另外两边互为反向射线时，两角互补。","pitfall":"只凭相邻就判断互补，或者把邻补角当成对顶角。","question":"两直线相交，一个角为 68°，求它的邻补角。","answer":"112°","variant":{"question":"两直线相交，一个角为 103°，求它的邻补角。","answer":"77°"},"allow_model":false,"requires":["LB-029"],"source":"落笔原创易错点 · v1","links":[{"kind":"前置","card_id":"LB-029","title":"对顶角与邻补角","section":"4.1 相交线","volume":"7a"},{"kind":"关联","card_id":"LB-030","title":"平行线的性质","section":"4.2 平行线","volume":"7a"}],"volume":"7a","sectionName":"4.1 相交线"},{"id":"LB-114","section":"1.11","title":"负底数的幂的符号","tags":["负底数","幂的符号"],"rule":"负底数的正整数次幂，指数为奇数时结果为负，偶数时为正。先看负号是否属于底数。","pitfall":"把幂前的负号误当作底数的一部分。","question":"比较 (−2)⁴ 与 −2⁴ 的大小","answer":"前者为 16，后者为 −16，前者较大。","variant":{"question":"计算 (−3)³","answer":"−27"},"allow_model":false,"requires":["LB-016"],"source":"落笔原创易错点 · v1","links":[{"kind":"关联","card_id":"LB-005","title":"乘方与负号","section":"1.11 有理数的乘方","volume":"7a"},{"kind":"前置","card_id":"LB-016","title":"有理数的乘法","section":"1.9 有理数的乘法","volume":"7a"}],"volume":"7a","sectionName":"1.11 有理数的乘方"},{"id":"LB-115","section":"1.2","title":"数轴上两点的距离","tags":["数轴距离","数轴上两点间的距离"],"requires":["LB-011","LB-008"],"rule":"用两点所表示的数之差的绝对值求距离。","pitfall":"把方向当作距离的正负，或减负数时漏掉括号。","question":"数轴上 A、B 两点分别表示 −3 和 5，求 AB。","solution":"① 写出两数之差 5−(−3)。\n② 取绝对值，|5−(−3)|=8。","answer":"8","rubric":"列出差的绝对值或分段求和 2 分，算对距离 1 分。","variant":{"question":"数轴上 C、D 两点分别表示 −8 和 −2，求 CD。","answer":"6"},"allow_model":false,"source":"落笔原创例题 · 非教材原文","locator":"教研样例 LB-115","links":[{"kind":"前置","card_id":"LB-008","title":"绝对值","section":"1.4 绝对值","volume":"7a"},{"kind":"前置","card_id":"LB-011","title":"数轴","section":"1.2 数轴","volume":"7a"}],"volume":"7a","sectionName":"1.2 数轴"},{"id":"LB-116","section":"9.2","title":"平移中的对应线段","tags":["平移距离","平移方向","对应点连线"],"requires":["LB-027","LB-030"],"rule":"一次非零平移中，各点移动方向相同，移动距离相等。","pitfall":"把图形本身的边长当作平移距离。","question":"线段 AB 长 3 cm，向右平移 5 cm 得到 CD，A 对应 C。求 BD 的长度。","solution":"① B 与 D 是对应点。\n② B 与 A 移动距离相同，BD=AC=5 cm。","answer":"5 cm","rubric":"找对对应点 1 分，说明平移距离相等 1 分，长度及单位 1 分。","variant":{"question":"三角形向上平移 7 cm，顶点 P 移到 Q，求 PQ 的长度。","answer":"7 cm"},"allow_model":false,"source":"落笔原创例题 · 非教材原文","locator":"教研样例 LB-116","links":[{"kind":"前置","card_id":"LB-027","title":"直线、射线和线段","section":"3.5 最基本的图形——点和线","volume":"7a"},{"kind":"前置","card_id":"LB-030","title":"平行线的性质","section":"4.2 平行线","volume":"7a"}],"volume":"7b","sectionName":"9.2 平移"},{"id":"LB-117","section":"13.1","title":"勾股定理求斜边","tags":["勾股定理","求斜边"],"requires":["LB-103"],"rule":"直角三角形的两条直角边的平方和等于斜边的平方。","pitfall":"将两条直角边直接相加，或忘记开平方。","question":"直角三角形的两条直角边长为 6 和 8，求斜边长。","solution":"① 设斜边长为 c，列式 c²=6²+8²。\n② c²=100，因 c>0，得 c=10。","answer":"10","rubric":"列对平方关系 2 分，求出正的边长 1 分。","variant":{"question":"直角三角形两直角边长分别是 5 和 12，斜边长是多少？","answer":"13"},"allow_model":false,"source":"落笔原创例题 · 非教材原文","locator":"教研样例 LB-117","links":[{"kind":"前置","card_id":"LB-103","title":"算术平方根","section":"10.1 平方根和立方根","volume":"8a"}],"volume":"8a","sectionName":"13.1 勾股定理及其逆定理"},{"id":"LB-118","section":"16.4","title":"反比例函数求常数","tags":["反比例函数","反比例系数"],"requires":["LB-021"],"rule":"反比例函数 y=k/x 中，图象上每个点都满足 xy=k，且 k 不为零。","pitfall":"误把两个坐标相除得到 k。","question":"反比例函数 y=k/x 的图象经过点 (−2, 6)，求 k。","solution":"① 代入 x=−2，y=6。\n② k=xy=(−2)×6=−12。","answer":"k=−12","rubric":"写出坐标乘积或代入式 2 分，求对常数 1 分。","variant":{"question":"反比例函数 y=k/x 的图象经过点 (3, −5)，求 k。","answer":"k=−15"},"allow_model":false,"source":"落笔原创例题 · 非教材原文","locator":"教研样例 LB-118","links":[{"kind":"前置","card_id":"LB-021","title":"代数式的值","section":"2.2 代数式的值","volume":"7a"}],"volume":"8b","sectionName":"16.4 反比例函数"},{"id":"LB-119","section":"22.3","title":"相似三角形的周长比","tags":["相似三角形的周长","周长之比"],"requires":["LB-020"],"rule":"相似三角形的周长之比等于相应顺序的相似比。","pitfall":"把面积比与周长比混淆，或颠倒两个三角形的顺序。","question":"两个相似三角形的相似比为 2∶3，第一个周长为 14 cm，第二个周长是多少？","solution":"① 设第二个周长为 L cm，得 14/L=2/3。\n② L=14×3÷2=21。","answer":"21 cm","rubric":"按正确顺序列比例 2 分，周长及单位 1 分。","variant":{"question":"两个相似三角形的相似比为 4∶5，第一个周长为 20 cm，求第二个周长。","answer":"25 cm"},"allow_model":false,"source":"落笔原创例题 · 非教材原文","locator":"教研样例 LB-119","links":[{"kind":"前置","card_id":"LB-020","title":"列代数式","section":"2.1 列代数式","volume":"7a"}],"volume":"9a","sectionName":"22.3 相似三角形"},{"id":"LB-120","section":"26.3","title":"圆中弧长的计算","tags":["弧长","圆弧长度"],"requires":["LB-021","LB-007"],"rule":"弧长等于圆周长乘以对应圆心角度数与 360 的比值。","pitfall":"套用扇形面积公式，或把直径当半径。","question":"半径为 6 cm 的圆中，求 60° 圆心角所对的弧长。","solution":"① 圆周长为 2π×6=12π cm。\n② 弧长为 12π×60/360=2π cm。","answer":"2π cm","rubric":"求对周长 1 分，使用正确角度比例 1 分，结果及单位 1 分。","variant":{"question":"半径为 8 cm 的圆中，90° 圆心角所对的弧长是多少？","answer":"4π cm"},"allow_model":false,"source":"落笔原创例题 · 非教材原文","locator":"教研样例 LB-120","links":[{"kind":"前置","card_id":"LB-007","title":"分数加减","section":"1.6 有理数的加法","volume":"7a"},{"kind":"前置","card_id":"LB-021","title":"代数式的值","section":"2.2 代数式的值","volume":"7a"}],"volume":"9b","sectionName":"26.3 圆中的计算问题"}];
+const get=s=>document.querySelector(s)
+const showMath=(node,text)=>{node.textContent=text}
+const put=(box,tag,text)=>{
+  const el=document.createElement(tag)
+  el.textContent=text
+  box.append(el)
+  return el
+}
+let demoRecord=null
+function move(id){
+  const page=document.getElementById(id)
+  for(const a of document.querySelectorAll('article'))a.hidden=a!==page
+  for(const button of document.querySelectorAll('nav button')){
+    if(button.dataset.page===id){
+      button.setAttribute('aria-current','page')
+      get('#crumb').textContent=button.textContent
+    }else button.removeAttribute('aria-current')
+  }
+  if(id==='profile')profile()
+  if(id==='analysis')lessonList()
+  if(id==='practice')practiceList()
+  window.scrollTo(0,0)
+  page.querySelector('h1').focus({preventScroll:true})
+}
+for(const btn of document.querySelectorAll('[data-page],[data-go]'))btn.onclick=()=>move(btn.dataset.page||btn.dataset.go)
+get('#reset').onclick=()=>{if(confirm('清空本次体验的修改，重新开始？'))location.reload()}
+const pending=papers.filter(x=>x.kind!=='correct')
+for(const [name,n] of [['已提交',40],['作答总数',papers.length],['待核对',pending.length],['有 AI 建议',papers.filter(x=>x.kind==='optional').length]]){
+  const cell=put(get('#stats'),'div','')
+  put(cell,'b',String(n))
+  put(cell,'small',name)
+}
+let textMode=false
+const writing=get('#words textarea'),draft=get('#workText')
+function editAssignment(stage){
+  for(const id of ['composer','confirmWork','sent'])get('#'+id).hidden=stage!==id
+  get('#assign h1').textContent=({composer:'布置作业',confirmWork:'确认作业内容',sent:'提交页预览'})[stage]
+  get('#assign h1').focus()
+}
+const sampleText=papers.slice(0,3).map(x=>x.number+'．'+x.question).join('\n')
+let photoDraft=sampleText
+function ready(){get('#prepare').disabled=textMode&&!writing.value.trim()}
+writing.oninput=ready
+for(const [i,btn] of Array.from(get('#source').children).entries())btn.onclick=()=>{
+  textMode=i===1
+  get('#sample').hidden=textMode
+  get('#words').hidden=!textMode
+  get('#prepare').textContent=textMode?'下一步，确认作业 →':'查看转写结果　→'
+  for(const other of get('#source').children)other.setAttribute('aria-pressed',String(other===btn))
+  ready()
+}
+draft.oninput=()=>{get('#post').disabled=!draft.value.trim()}
+get('#prepare').onclick=()=>{
+  draft.value=textMode?writing.value:photoDraft
+  draft.maxLength=textMode?500:800
+  draft.oninput()
+  editAssignment('confirmWork')
+}
+get('#revise').onclick=()=>{
+  if(textMode)writing.value=draft.value
+  else photoDraft=draft.value
+  ready()
+  editAssignment('composer')
+}
+get('#post').onclick=()=>{
+  get('#assigned').textContent=draft.value.trim()
+  editAssignment('sent')
+}
+get('#again').onclick=()=>{photoDraft=sampleText;writing.value='';ready();editAssignment('composer')}
+const student=get('#student')
+for(const code of new Set(papers.map(x=>x.code)))student.add(new Option(code,code))
+student.value='示例 20'
+student.onchange=profile
+function profile(){
+  const track=get('#track'),list=get('#answers')
+  track.replaceChildren()
+  list.replaceChildren()
+  practiceList(track,student.value)
+  const record=demoRecord?.code===student.value?demoRecord:null
+  if(record){
+    put(track,'h2','第 1 题 · 个人跟进')
+    put(track,'p','教师评语　'+record.note)
+    put(track,'small',record.passed===true?'本次复测通过，后续继续观察。':record.passed===false?'本次复测仍需跟进。':record.corrected?'已核验原题订正':'已模拟归档')
+  }else if(student.value==='示例 20'){
+    put(track,'p','从工作台完成一次完整体验，这里会显示你为示例 20 写下的评语和复测结论。')
+    put(track,'button','开始体验 →').onclick=()=>get('#classTour').click()
+  }
+  put(list,'h2','随堂练习 · 8 题')
+  for(const x of papers.filter(x=>x.code===student.value)){
+    const box=put(list,'details','')
+    const summary=put(box,'summary',x.number+'．'+x.question)
+    const status=put(summary,'small',x.kind==='correct'?'示例正确':record&&x.number===1?'已归档':'待核对')
+    if(x.kind!=='correct')status.className='warning'
+    put(box,'p','学生作答　'+x.answer)
+    put(box,'p','参考答案　'+x.reference)
+    if(x.kind!=='correct')put(box,'p',x.reason)
+  }
+}
+get('#assistDemo').addEventListener('close',()=>{
+  if(demoRecord)student.value=demoRecord.code
+  if(!get('#profile').hidden)profile()
+})
+const volume=get('#volume'),query=get('#query')
+const names={'7a':'七上','7b':'七下','8a':'八上','8b':'八下','9a':'九上','9b':'九下'}
+for(const [id,title] of Object.entries(names))volume.add(new Option(title,id))
+function browse(){
+  const box=get('#cards')
+  box.replaceChildren()
+  const found=cards.filter(c=>(!volume.value||c.volume===volume.value)&&[c.title,c.sectionName,...c.tags].join(' ').includes(query.value.trim()))
+  get('#found').textContent=found.length?'共 '+found.length+' 张 · 点击标题展开':'没有找到匹配项，试试其他关键词。'
+  for(const c of found){
+    const detail=put(box,'details','')
+    const summary=put(detail,'summary',c.title)
+    put(summary,'small',names[c.volume]+' · '+c.sectionName)
+    for(const [name,value] of [['规则',c.rule],['常见误区',c.pitfall],['例题',c.question],['解题步骤',c.solution],['参考答案',c.answer],['评分建议',c.rubric],['变式',c.variant?.question],['变式答案',c.variant?.answer]]){
+      if(value)put(detail,'p',name+'　'+value)
+    }
+    if(c.question)put(detail,'button','带入作业').onclick=()=>{
+      move('assign');draft.value=c.question;draft.oninput();editAssignment('confirmWork')
+    }
+    for(const link of c.links){
+      if(!cards.some(item=>item.id===link.card_id))continue
+      put(detail,'button',link.kind+' · '+link.title).onclick=()=>{
+        volume.value=link.volume
+        query.value=link.title
+        browse()
+        get('#cards details').open=true
+        get('#cards summary').focus()
+      }
+    }
+  }
+}
+volume.onchange=query.oninput=browse
+browse()
+
+;
+'use strict'
+
+// Only the positive-integer distributive-law example used in this tour.
+function tourExercise(item){
+  const parts=/^展开 ([1-9][0-9]?)\(([1-9][0-9]?)\+([a-z])\)$/.exec(item.question)
+  if(!parts)return null
+  const a=Number(parts[1]),b=Number(parts[2]),v=parts[3]
+  if(a<2||item.reference!==a*b+'+'+a+v||item.answer!==a*b+'+'+v)return null
+  const k=a+1,n=b+2
+  return {question:'展开 '+k+'('+n+'+'+v+')',answer:k*n+'+'+k+v,
+    correction:a+'×'+b+'+'+a+'×'+v+'='+item.reference,
+    response:k+'×'+n+'+'+k+'×'+v+'='+ (k*n)+'+'+k+v}
+}
+if(typeof module!=='undefined')module.exports={tourExercise}
+
+// Deliberately separate from the real classwork actions. All edits live in this dialog.
+if(typeof document!=='undefined'){
+  const modal=get('#assistDemo'), body=get('#demoAssistBody')
+  const labels={manual:'需要老师判断',local:'核对错因',optional:'可查看 AI 建议',suggestion:'核对 AI 建议',done:'已确认',correct:'答对的题'}
+  let request,items=[],active='optional',demoView='short'
+  function add(parent,tag,text=''){
+    const el=document.createElement(tag)
+    el.textContent=text
+    parent.append(el)
+    return el
+  }
+  function button(parent,text,action){
+    const b=add(parent,'button',text)
+    b.type='button'
+    b.onclick=action
+    return b
+  }
+  function formula(box,prefix,text){
+    const line=add(box,'div')
+    showMath(line,prefix+(text.includes('\\frac')?'$'+text+'$':text))
+  }
+  async function load(view='short'){
+    demoView=view
+    get('#demoAssistTitle').textContent=view==='tour'?'从收作业到复测 · 示例班':'试批作业 · 40 人示例班'
+    modal.scrollTop=0
+    request?.abort()
+    const controller=request=new AbortController()
+    try{
+      items=JSON.parse(JSON.stringify(papers))
+      active='manual'
+      const examples=[
+        items.find(x=>x.kind==='local'&&x.question==='解方程 3(x−2)=6'&&x.answer==='3x−2=6'),
+        items.find(x=>x.kind==='manual'&&x.answer.includes('无法辨认')),
+        items.find(x=>x.kind==='optional'&&x.question==='解方程 11+3y=17'&&x.answer==='3y=17+11')
+      ]
+      if(view==='tour')classTour()
+      else if(view==='short' && examples.every(Boolean)) guide(examples,0)
+      else render()
+    }catch{
+      if(controller.signal.aborted)return
+      body.textContent='演示加载失败，请重新打开体验文件。'
+      button(body,'重新加载',()=>load(view))
+    }
+  }
+  function classTour(){
+    const unclear=items.find(x=>x.kind==='manual'&&x.answer.includes('无法辨认'))
+    const suggested=items.filter(x=>x.kind==='optional'&&x.replay?.cause)
+    const example=suggested.find(x=>tourExercise(x))
+    if(!unclear||!example){
+      render('本次未找到完整的示例，请按分类查看作答。')
+      return
+    }
+    for(const item of suggested){
+      item.kind='suggestion'
+      item.played=true
+    }
+    const count=kind=>items.filter(x=>x.kind===kind).length
+    const total=items.length-count('correct')
+    const people=new Set(items.map(x=>x.code)).size
+    const questions=new Set(items.map(x=>x.number)).size
+    let draft=example.replay.cause
+    const original=draft,questionLabel=example.code+' · 第 '+example.number+' 题'
+    const same=items.filter(x=>x.number===example.number&&x.answer===example.answer).length
+    let archive=null,exercise=null,passed=null
+    function restart(){
+      if(confirm('清空本轮演示中的评语、订正和复测记录，重新开始？'))load('tour')
+    }
+    function page(step){
+      demoRecord=step<4?null:{...archive,corrected:step>=6,passed:step===8?passed:undefined}
+
+      body.replaceChildren()
+      modal.scrollTop=0
+      const area=add(body,'div')
+      area.className='trial classTour'
+      const bar=add(area,'div')
+      bar.className='demoBar'
+      add(bar,'span','合成演示 · 第 '+(step+1)+' / 9 步')
+      if(step)button(bar,'重新开始',restart)
+      if(step>=3&&step<8)button(area,'← 上一步',()=>{
+        if(step===3){example.kind='suggestion';delete example.note}
+        if(step===4)archive=null
+        if(step===6)exercise=null
+        page(step-1)
+      })
+      add(area,'small','仅在本页模拟，不通知学生或调用在线模型。')
+      if(step===1||step===2){
+        button(bar,'← 上一步',()=>{
+          if(step===2){
+            unclear.kind='manual'
+            delete unclear.note
+          }
+          page(step-1)
+        }).id='tourBack'
+      }
+      const heading=add(area,'h3',[
+        people+' 人交了作业，先看哪几题？','看不清的地方，先请学生补拍',
+        '核对 AI 建议','确认要发布的反馈','查看个人错题档案','核验学生订正',
+        '核对变式练习','查看复测作答','班级教学总结'
+      ][step])
+      heading.tabIndex=-1
+      heading.focus({preventScroll:true})
+      function next(text,action,id='tourConfirm'){
+        const el=button(area,text,action)
+        el.className='primary'
+        el.id=id
+        return el
+      }
+      if(step===0){
+        add(area,'p','每人 '+questions+' 题，共 '+items.length+' 份作答。示例中有 '+count('correct')+' 份答对了，剩下 '+total+' 份分成三类。')
+        const list=add(area,'div')
+        list.className='tourCounts'
+        for(const [key,title,tip] of [
+          ['manual','老师先看','字迹看不清，或给分与答案有出入。'],
+          ['local','已找到可能出错的步骤','系统按算式检查，老师核对错因。'],
+          ['suggestion','有 AI 评语可参考','老师可以修改建议，再决定是否采用。']
+        ]){
+          const row=add(list,'div')
+          add(row,'span',count(key)+' 份')
+          const info=add(row,'div',title)
+          add(info,'small',tip)
+        }
+        add(area,'p','先核对两份作答，再跟进一名学生的订正和复测。')
+        next('先看一份模糊作答 →',()=>page(1),'tourNext')
+        button(area,'查看全班明细',()=>{active='manual';render()})
+        add(area,'small','合成作业 · AI 建议来自历史回复。免费体验，退出后清空本轮核对列表。')
+        return
+      }
+      if(step===3){
+        add(area,'p','只模拟发布这一条反馈。模糊作答保留补拍标记，不判分。')
+        add(area,'h4',questionLabel+' · 示范评分 0 / 1 分')
+        formula(area,'原题　',example.question)
+        formula(area,'作答　',example.answer)
+        add(area,'p','教师评语　'+example.note)
+        next('模拟发布并归档 →',()=>{
+          archive={...example}
+          page(4)
+        })
+        return
+      }
+      if(step>=4&&step<8)add(area,'h4',questionLabel)
+      if(step===4){
+        add(area,'p','已模拟发布。该题已进入这名学生的演示错题档案。')
+        formula(area,'原题　',archive.question)
+        formula(area,'第一次作答　',archive.answer)
+        add(area,'p',archive.note)
+        add(area,'small','下一步将展示预设的学生订正过程。')
+        next('模拟布置原题订正 →',()=>page(5))
+        return
+      }
+      if(step===5){
+        formula(area,'原题　',archive.question)
+        formula(area,'原作答　',archive.answer)
+        formula(area,'合成订正　',tourExercise(archive).correction)
+        formula(area,'参考答案　',archive.reference)
+        add(area,'p','检查括号内的每一项是否都乘了外面的数。确认后，用本机规则换一组数字。')
+        next('核验通过，生成变式 →',()=>{exercise=tourExercise(archive);page(6)})
+        return
+      }
+      if(step===6){
+        add(area,'small','本机生成 · 待教师核验')
+        formula(area,'变式　',exercise.question)
+        formula(area,'参考答案　',exercise.answer)
+        add(area,'p','只改变系数和括号内的常数，仍检查分配律。学生版只显示题目。')
+        next('确认题目和答案，模拟布置复测 →',()=>page(7))
+        return
+      }
+      if(step===7){
+        formula(area,'复测题　',exercise.question)
+        formula(area,'合成作答　',exercise.response)
+        formula(area,'参考答案　',exercise.answer)
+        add(area,'p','根据本次作答选择核验结论，仅计入这次演示。')
+        next('核验通过 →',()=>{passed=true;page(8)})
+        button(area,'仍需跟进',()=>{passed=false;page(8)})
+        return
+      }
+      if(step===8){
+        add(area,'p',people+' 人提交，共 '+items.length+' 份作答。已处理 2 份，其中 1 份标记补拍、1 份确认反馈。还有 '+(total-count('done'))+' 份待核对。')
+        add(area,'h4','课堂讲解建议')
+        add(area,'p','第 '+example.number+' 题有 '+same+' 人写出「'+example.answer+'」。可请学生分别指出括号外的因数要乘哪几项，再逐项检查。')
+        add(area,'h4',questionLabel+' · 个人跟进')
+        add(area,'p',(archive.note===original?'采用历史建议':'教师修改了评语')+'，原题订正已通过。'+(passed?'本次复测通过，建议后续换一种题型再观察。':'本次复测仍需跟进，建议请学生讲解每一步。'))
+        add(area,'small','仅跟进 1 名示例学生。单次复测不能证明已经掌握。退出后可到「学生档案」查看示例 20。')
+        next('查看全班作答 →',()=>{active='manual';render('已保留刚才核对的两份作答。')},'tourAll')
+        button(area,'返回修改复测结论',()=>page(7))
+        button(area,'结束体验',()=>modal.close())
+        return
+      }
+      const item=step===1?unclear:example
+      add(area,'p',step===1?'这份作答无法辨认，暂时不判对错。试着给学生留一条补拍提醒。':'先对照题目和参考答案。下方是以前保存的 AI 建议，你可以直接改成自己的话。')
+      const paper=add(area,'div')
+      paper.className='trialPaper'
+      add(paper,'small',item.code+' · 第 '+item.number+' 题')
+      for(const [label,value] of [['题目',item.question],['学生写的',item.answer],['参考答案',item.reference]]){
+        const line=add(paper,'div')
+        add(line,'span',label)
+        formula(line,'',value)
+      }
+      if(step===1){
+        const note='请把这道题的解题过程拍清楚，再提交一次。'
+        add(area,'p','补拍提醒　'+note)
+        next('标记需要补拍，下一份 →',()=>{
+          unclear.note=note
+          unclear.kind='done'
+          page(2)
+        })
+      }else{
+        add(area,'small','预设初判 0 / 1 分 · 错因建议来自 '+example.replay.model+' 历史回复。')
+        const label=add(area,'label','给学生的评语（可修改）')
+        const input=add(label,'textarea')
+        input.rows=4
+        input.id='tourNote'
+        input.maxLength=500
+        input.value=draft
+        const save=next('确认评语，预览反馈 →',()=>{
+          if(!draft.trim())return
+          example.note=draft.trim()
+          example.kind='done'
+          page(3)
+        })
+        input.oninput=()=>{draft=input.value;save.disabled=!draft.trim()}
+        input.oninput()
+      }
+      add(area,'small','仅供体验，不会通知学生、修改成绩或产生费用。')
+    }
+    page(0)
+  }
+  function guide(examples,index){
+    body.replaceChildren()
+    modal.scrollTop=0
+    const area=add(body,'div')
+    area.className='trial'
+    const header=add(area,'div')
+    header.className='demoBar'
+    add(header,'span',index<3?'试批进度　'+(index+1)+' / 3':'已完成 3 / 3')
+    if(index<3) button(header,'跳过试批，查看全班',()=>render('已切换到全班。先看看需要老师判断的题。'))
+    const meter=add(area,'progress')
+    meter.max=3
+    meter.value=Math.min(3,index+1)
+    meter.setAttribute('aria-label',index===3?'试批完成':'当前第 '+(index+1)+' 题')
+    const h=add(area,'h3',[
+      '先看看，学生错在哪一步？',
+      '作答看不清，先别判错',
+      '看看 AI 的解释是否合理',
+      '你已核对 3 道题'
+    ][index])
+    h.tabIndex=-1
+    h.focus({preventScroll:true})
+    if(index===3){
+      const remaining=items.filter(x=>!['correct','done'].includes(x.kind)).length
+      add(area,'p','这次练习有 40 名学生，每人 8 题。320 份作答中有 48 份需要核对，还剩 '+remaining+' 份。')
+      for(const x of examples){
+        const row=add(area,'section')
+        add(row,'h4',x.code+' 号学生 · 第 '+x.number+' 题')
+        add(row,'p',x.note)
+      }
+      button(area,'查看全班作答',()=>render('先处理需要老师判断的题，再核对其他错因。')).className='primary'
+      add(area,'small','练习结束后，可从工作台「布置新作业」开始。还没有班级时，先到「班级与档案」添加名单。')
+      return
+    }
+    const x=examples[index]
+    add(area,'p',[
+      '学生把 3 乘到了 x 上，却漏掉了括号里的 −2。请读一读下方评语，按你的习惯修改或直接确认。',
+      '这份作答无法辨认。可以先标记补拍，等看清解题过程后再判断。',
+      '学生把 11 移到了等号右边。先对照参考解法，再看 AI 给出的建议。'
+    ][index])
+    const sheet=add(area,'div')
+    sheet.className='trialPaper'
+    add(sheet,'small',x.code+' 号学生 · 第 '+x.number+' 题')
+    for(const [label,text] of [['题目',x.question],['学生写的',index===1?'字迹无法辨认':x.answer],[index===1?'参考答案':'参考解法',['3x − 6 = 6，解得 x = 4',x.reference,'3y = 17 − 11，解得 y = 2'][index]]]){
+      const line=add(sheet,'div')
+      add(line,'span',label)
+      add(line,'span',text)
+    }
+    const confirmNote=(note)=>{
+      x.note=note.trim()
+      x.kind='done'
+      guide(examples,index+1)
+    }
+    const field=add(area,'div')
+    function edit(){
+      field.replaceChildren()
+      const label=add(field,'label',index===2?'AI 建议 · 请核对并修改':'给学生的评语 · 可以直接修改')
+      const input=add(label,'textarea')
+      input.value=index===2?x.replay.cause:'去括号时，3 要乘括号里的每一项。请再算一次 3 × (−2)，然后继续解方程。'
+      input.rows=index===2?4:3
+      input.maxLength=500
+      const next=button(field,index===2?'确认评语，完成试批':'确认评语，下一题',()=>confirmNote(input.value))
+      next.className='primary'
+      input.oninput=()=>{next.disabled=!input.value.trim()}
+      if(index===2)input.focus()
+    }
+    if(index===0)edit()
+    if(index===1)button(field,'标记需要补拍，下一题',()=>confirmNote('需要补拍。请把这道题的解题过程拍清楚后再提交。')).className='primary'
+    if(index===2)button(field,'查看 AI 建议',()=>{x.played=true;edit()}).className='primary'
+    add(area,'small',index===2?'使用之前保存的 AI 回复，不会发送作答或扣费。':'仅供练习。不会通知学生或改动成绩，退出后清空本轮核对列表。')
+  }
+  function render(message=''){
+    body.replaceChildren()
+    modal.scrollTop=0
+    const by=kind=>items.filter(x=>x.kind===kind)
+    const count=kind=>by(kind).length
+    const head=add(body,'div')
+    head.className='demoBar'
+    add(head,'h3','代数与有理数 · 40 人 × 8 题')
+    button(head,'重置演示',()=>{
+      if(items.some(x=>x.note||x.played||x.selected)&&!confirm('清空本轮演示的选择和核对意见？'))return
+      load(demoView)
+    })
+    const remaining=items.length-count('correct')-count('done')
+    add(body,'small','共 '+items.length+' 份作答，还有 '+remaining+' 份需要核对。演示免费，退出后清空本轮核对列表。')
+    const tabs=add(body,'div')
+    tabs.className='demoTabs'
+    for(const [kind,title] of Object.entries(labels)){
+      const tab=button(tabs,title+' '+count(kind),()=>{
+        active=kind
+        render()
+        tabsFocus()
+      })
+      tab.setAttribute('aria-pressed',String(active===kind))
+    }
+    const tips={
+      manual:'有些作答看不清，或系统给分与验算结果不一致。请对照作答和答案，写下处理意见。',
+      optional:'勾选想进一步了解错因的题，再点「查看所选 AI 建议」。',
+      suggestion:'请核对下方 AI 建议，修改后确认。建议来自此前保存的 5 条回复，相同作答共用同一条。',
+      local:'以下是系统根据计算步骤找到的可能错因。你可以直接修改评语。',
+      done:'以下是你在本次练习中确认的内容。'
+    }
+    if(tips[active] && count(active))add(body,'p',tips[active])
+    const status=add(body,'div',message)
+    status.setAttribute('role','status')
+    if(message){status.tabIndex=-1;status.focus({preventScroll:true})}
+    if(!remaining)add(body,'p','本轮核对完成。可查看已确认意见，或重置演示重新体验。')
+    const group=by(active)
+    if(!group.length){
+      if(remaining)add(body,'p','此处没有待查看的作答，请选择其他分类。')
+      return
+    }
+    if(active==='correct'){
+      add(body,'small','以下为预设正确作答，按学生查看。')
+      const people=new Map()
+      for(const x of group){
+        if(!people.has(x.code))people.set(x.code,[])
+        people.get(x.code).push(x)
+      }
+      for(const [code,answers] of people){
+        const box=add(body,'details')
+        add(box,'summary',code+' · '+answers.length+' 题')
+        for(const x of answers)formula(box,'第 '+x.number+' 题　'+x.question+'　作答　',x.answer)
+      }
+      return
+    }
+    let update
+    if(active==='optional'){
+      const options=add(body,'div')
+      options.className='demoOptions'
+      const bar=add(options,'div')
+      bar.className='demoBar'
+      const all=button(bar,'全选',()=>{
+        const select=group.some(x=>!x.selected)
+        for(const x of group)x.selected=select
+        for(const el of body.querySelectorAll('input[type=checkbox]'))el.checked=select
+        update()
+      })
+      const estimate=add(bar,'span')
+      estimate.setAttribute('aria-live','polite')
+      const run=button(bar,'查看所选 AI 建议',()=>{
+        const selected=group.filter(x=>x.selected)
+        for(const x of selected){
+          x.kind='suggestion'
+          x.played=true
+          x.selected=false
+        }
+        active='suggestion'
+        render('已显示 '+selected.length+' 份建议。')
+      })
+      run.className='primary'
+      const more=add(options,'details')
+      add(more,'summary','查看正式使用时的预计用量')
+      const usage=add(more,'small')
+      update=()=>{
+        const picked=group.filter(x=>x.selected)
+        const n=picked.length
+        all.textContent=n===group.length?'取消全选':'全选'
+        run.disabled=!n
+        estimate.textContent='已选 '+n+' 题 · 演示免费'
+        const tokens=picked.reduce((total,x)=>total+x.replay.tokens,0)
+        usage.textContent='正式使用最多请求 '+n+' 次。本次演示使用历史回复，实际调用 0 次。'+(n?'按历史样本逐题合计 '+tokens+' Token，仅供估算。':'勾选下方作答，预览调用量。')
+      }
+      update()
+    }
+    for(const x of group){
+      const row=add(body,'section')
+      const title=x.code+' · 第 '+x.number+' 题'
+      if(active==='optional'){
+        const line=add(row,'label')
+        const input=add(line,'input')
+        input.type='checkbox'
+        input.checked=!!x.selected
+        input.onchange=()=>{x.selected=input.checked;update()}
+        line.append(' '+title)
+      }else add(row,'h4',title)
+      formula(row,'题干　',x.question)
+      formula(row,'作答　',x.answer)
+      if(active==='optional')continue
+      formula(row,'参考　',x.reference)
+      if(x.played){
+        add(row,'small','历史响应 · '+x.replay.model+' · '+x.replay.tokens+' Token')
+        add(row,'p',x.replay.cause)
+      }else add(row,'p',x.answer.includes('无法辨认')?'字迹不清，请标记补拍后再判断。':x.kind==='manual'?'这道题原先给了满分，但作答与参考答案不一致，请核对。':x.reason)
+      if(active==='done'){
+        add(row,'p','核对意见　'+x.note)
+        continue
+      }
+      const label=add(row,'label','教师核对意见')
+      const note=add(label,'textarea')
+      note.rows=2
+      note.maxLength=500
+      note.placeholder='写下核对意见，例如请学生补拍'
+      note.value=x.note??(x.played?x.replay.cause:active==='local'?x.reason:'')
+      if(x.answer.includes('无法辨认'))button(row,'填写补拍提醒',()=>{
+        note.value='需要补拍。请把这道题的解题过程拍清楚后再提交。'
+        note.oninput()
+        note.focus()
+      })
+      const save=button(row,'确认本题 · 仅演示',()=>{
+        if(!note.value.trim())return
+        x.note=note.value.trim()
+        x.kind='done'
+        if(!count(active)) active=['suggestion','manual','local','optional','done'].find(k=>count(k))
+        render(title+' 已确认，仅保留在本轮演示中。')
+      })
+      save.disabled=!note.value.trim()
+      note.oninput=()=>{x.note=note.value;save.disabled=!x.note.trim()}
+    }
+  }
+  function tabsFocus(){body.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})}
+  get('#homeTry').onclick=()=>{modal.showModal();load()}
+  get('#tryAssistDemo').onclick=()=>{modal.showModal();load('all')}
+  get('#classTour').onclick=get('#deskTour').onclick=()=>{modal.showModal();load('tour')}
+  get('#exitAssistDemo').onclick=()=>modal.close()
+  modal.onclose=()=>{request?.abort();items=[];body.replaceChildren()}
+}
+
+const panel=get('#panel'),assignedWork=[],notes=new Map()
+const versions=['展开 5(2+y)','解方程 8+4y=20','化简 −5a−3a','计算 1/4+2/3','计算 6−(−2.5)','解方程 2(x−3)=8','计算 5−(−6)','化简 8m−3m']
+const keys=['10+5y','y=3','−8a','11/12','8.5','x=7','11','5m']
+function act(root,title,fn,primary=false){
+  const b=put(root,'button',title)
+  if(primary)b.className='primary'
+  b.onclick=fn
+  return b
+}
+function lessonList(){
+  panel.replaceChildren()
+  for(const x of papers.slice(0,8)){
+    const group=papers.filter(y=>y.number===x.number&&y.kind!=='correct')
+    const row=put(panel,'div','')
+    act(row,x.number+'．'+x.question+'　 ·　'+group.length+' 人待核对',()=>lesson(x,group))
+  }
+}
+function lesson(x,group,personal=false){
+  panel.replaceChildren()
+  act(panel,'返回选题',lessonList)
+  put(panel,'h2',x.number+'．'+x.question)
+  put(panel,'small','参考答案　'+x.reference+'　·　请核对需要再练的学生')
+  const members=group.map(y=>{
+    const label=put(panel,'label','')
+    const c=put(label,'input','')
+    c.type='checkbox'
+    c.checked=!y.answer.includes('无法辨认')
+    label.append('　'+y.code+'　'+y.answer)
+    return {c,y}
+  })
+  const field=put(put(panel,'label','讲解笔记（仅本页保留）'),'textarea','')
+  field.value=notes.get(x.number)||''
+  field.oninput=()=>notes.set(x.number,field.value)
+  const choose=put(put(panel,'label','练习内容'),'select','')
+  choose.add(new Option('原题 · '+x.question,x.question))
+  choose.add(new Option('变式 · '+versions[x.number-1],versions[x.number-1]))
+  const key=put(panel,'small','')
+  choose.onchange=()=>{key.textContent='教师参考　'+(choose.selectedIndex?keys[x.number-1]:x.reference)}
+  choose.onchange()
+  const next=act(panel,'',()=>{
+    const codes=members.filter(m=>m.c.checked).map(m=>m.y.code)
+    if(!codes.length||!confirm('已核对题目及名单？本页模拟布置给 '+codes.join('、')+'，不会通知学生。'))return
+    assignedWork.unshift({question:choose.value,codes,status:new Map()})
+    move('practice')
+  },true)
+  function update(){
+    const n=members.filter(m=>m.c.checked).length
+    next.disabled=!n
+    next.textContent='核对并模拟布置 · '+n+' 人'
+  }
+  members.forEach(m=>m.c.onchange=update)
+  update()
+  window.scrollTo(0,0)
+}
+function practiceList(root=get('#practiceList'),code=null){
+  if(!code){
+    root.replaceChildren()
+    act(root,'从班级讲评选题',()=>move('analysis'),true)
+    act(root,'查看个人档案',()=>move('profile'))
+    if(!assignedWork.length)put(root,'p','暂未布置针对性练习。可以先选一道讲评题。')
+  }else{
+    for(const x of papers.filter(y=>y.code===code&&y.kind!=='correct')){
+      act(root,'单独再练第 '+x.number+' 题',()=>{move('analysis');lesson(x,[x])})
+    }
+  }
+  for(const item of assignedWork.filter(r=>!code||r.codes.includes(code))){
+    const block=put(root,'div','')
+    block.className='sheet'
+    put(block,'h2',item.question)
+    put(block,'small','模拟练习 · 手动记录本次复测结果，单次结果不代表掌握。')
+    for(const who of item.codes.filter(c=>!code||c===code)){
+      const line=put(block,'label',who)
+      const status=put(line,'select','')
+      for(const stage of ['待提交','已交待核验','核验通过','需再练'])status.add(new Option(stage,stage))
+      status.value=item.status.get(who)||'待提交'
+      status.onchange=()=>item.status.set(who,status.value)
+    }
+  }
+}
+</script>
+</body></html>
